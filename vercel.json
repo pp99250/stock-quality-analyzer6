@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "app.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "app.py" },
+    { "src": "/styles.css", "dest": "app.py" },
+    { "src": "/app.js", "dest": "app.py" },
+    { "src": "/favicon.ico", "dest": "app.py" },
+    { "src": "/(.*)", "dest": "app.py" }
+  ]
+}

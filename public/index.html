@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock Quality Analyzer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">StockAnalysis + SEC scoring model</p>
+        <h1>Stock Quality Analyzer</h1>
+        <p class="subtitle">A cleaner web version of your original Python stock analysis script.</p>
+      </div>
+      <div class="status-pill" id="apiStatus">Checking API…</div>
+    </section>
+
+    <section class="search-card">
+      <div class="input-row">
+        <label for="tickerInput">Ticker</label>
+        <div class="search-box">
+          <input id="tickerInput" type="text" value="AAPL" placeholder="AAPL, TSLA, MSFT…" autocomplete="off" />
+          <button id="analyzeBtn">Analyze</button>
+        </div>
+      </div>
+      <div class="quick-actions">
+        <button class="ghost" data-ticker="AAPL">AAPL</button>
+        <button class="ghost" data-ticker="MSFT">MSFT</button>
+        <button class="ghost" data-ticker="TSLA">TSLA</button>
+        <button class="ghost" data-ticker="META">META</button>
+        <button class="ghost" id="sourceCheckBtn">Run source check</button>
+      </div>
+    </section>
+
+    <section id="messageBox" class="message hidden"></section>
+
+    <section class="score-grid">
+      <div class="score-card">
+        <p>Total Score</p>
+        <h2 id="totalScore">—</h2>
+        <span id="scoreHint">Run an analysis to begin</span>
+      </div>
+      <div class="mini-card">
+        <p>Source</p>
+        <h3>StockAnalysis</h3>
+        <span>Income, Cash Flow, Ratios</span>
+      </div>
+      <div class="mini-card">
+        <p>Add-ons</p>
+        <h3>SEC</h3>
+        <span>Retained earnings, buybacks</span>
+      </div>
+    </section>
+
+    <section id="metricCards" class="metric-cards"></section>
+
+    <section class="table-card">
+      <div class="table-header">
+        <div>
+          <h2>Scoring Table</h2>
+          <p>Same output structure as your original notebook.</p>
+        </div>
+        <button class="ghost" id="copyBtn">Copy summary</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="resultsHead"></thead>
+          <tbody id="resultsBody">
+            <tr><td class="empty" colspan="6">No results yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <details class="debug-panel">
+      <summary>Debug / AI fixing tools</summary>
+      <p>Use these when something breaks. Paste the output into AI and ask which file to edit.</p>
+      <div class="debug-links">
+        <a id="healthLink" target="_blank" rel="noreferrer">/api/health</a>
+        <a id="sourceLink" target="_blank" rel="noreferrer">/api/source-check?ticker=AAPL</a>
+        <a id="rawIncomeLink" target="_blank" rel="noreferrer">/api/raw-table?ticker=AAPL&source=income</a>
+        <a id="debugAnalyzeLink" target="_blank" rel="noreferrer">/api/analyze?ticker=AAPL&debug=true</a>
+      </div>
+      <pre id="debugOutput">Debug output will appear here.</pre>
+    </details>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

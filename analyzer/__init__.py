@@ -1,0 +1,1 @@
+"""Stock Quality Analyzer package."""
